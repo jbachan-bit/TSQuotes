@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taylor Swift Quotes</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #2d0036 0%, #6b0f6e 30%, #c2185b 70%, #ff6f91 100%);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating sparkle particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 1rem;
+      opacity: 0;
+      animation: float linear infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 28px;
+      padding: 3.5rem 4rem;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 2rem;
+      user-select: none;
+    }
+
+    .quote-wrap {
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    .quote-wrap.fade-out {
+      opacity: 0;
+    }
+
+    blockquote {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.95);
+      font-style: italic;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.75rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .track {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255, 200, 220, 0.9);
+      letter-spacing: 0.05em;
+    }
+
+    .album {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      width: 50px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      margin: 2.25rem auto;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, rgba(255,111,145,0.35), rgba(180,0,180,0.35));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.9);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.8rem 2.2rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, rgba(255,111,145,0.55), rgba(180,0,180,0.55));
+      box-shadow: 0 8px 32px rgba(200, 0, 150, 0.4);
+      transform: translateY(-1px);
+    }
+
+    button:active { transform: translateY(0); }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .spinner {
+      display: none;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    button.loading .spinner   { display: block; }
+    button.loading .btn-icon  { display: none; }
+
+    .source-badge {
+      margin-top: 1rem;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 2.5rem 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="card">
+  <div class="ts-badge">✦ Taylor Swift ✦</div>
+
+  <div class="quote-wrap" id="quoteWrap">
+    <blockquote id="quoteText"></blockquote>
+    <div class="meta">
+      <div class="track" id="quoteTrack"></div>
+      <div class="album" id="quoteAlbum"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <button id="newQuoteBtn">
+    <div class="spinner"></div>
+    <span class="btn-icon">✦</span>
+    New Quote
+  </button>
+  <div class="source-badge" id="sourceBadge"></div>
+</div>
+
+<script>
+  // Fallback Taylor Swift quotes (used if API is unreachable)
+  const fallback = [
+    { text: "Long story short, I survived.", track: "long story short", album: "evermore" },
+    { text: "She lost him but she found herself and somehow that was everything.", track: "Clean", album: "1989" },
+    { text: "I had the best day with you today.", track: "The Best Day", album: "Fearless" },
+    { text: "This is a new year, a new beginning, and things will change.", track: "New Year's Day", album: "reputation" },
+    { text: "Band-aids don't fix bullet holes.", track: "Bad Blood", album: "1989" },
+    { text: "I once believed love would be burning red, but it's golden.", track: "Daylight", album: "Lover" },
+    { text: "People throw rocks at things that shine.", track: "Ours", album: "Speak Now" },
+    { text: "I don't wanna look at anything else now that I saw you.", track: "Cruel Summer", album: "Lover" },
+    { text: "I had the time of my life fighting dragons with you.", track: "Long Live", album: "Speak Now" },
+    { text: "You are somebody that I don't know, but you're taking shots at me like it's Patrón.", track: "You Need to Calm Down", album: "Lover" },
+    { text: "I've been the archer, I've been the prey.", track: "The Archer", album: "Lover" },
+    { text: "Romeo, save me, I've been feeling so alone.", track: "Love Story", album: "Fearless" },
+    { text: "Darling I'm a nightmare dressed like a daydream.", track: "Blank Space", album: "1989" },
+    { text: "We are never, ever, ever getting back together.", track: "We Are Never Getting Back Together", album: "Red" },
+    { text: "It was rare, I was there, I remember it.", track: "This Is Me Trying", album: "folklore" },
+  ];
+
+  // Primary: Taylor Swift dedicated API
+  const APIS = [
+    {
+      url: 'https://api.taylor.rest/',
+      parse: d => ({ text: d.quote, track: d.track ?? '', album: d.album ?? '' }),
+      label: 'api.taylor.rest',
+    },
+    {
+      url: 'https://api.taylor.rest/quote',
+      parse: d => ({ text: d.quote, track: d.track ?? '', album: d.album ?? '' }),
+      label: 'api.taylor.rest',
+    },
+  ];
+
+  let lastFallbackIdx = -1;
+
+  function pickFallback() {
+    let idx;
+    do { idx = Math.floor(Math.random() * fallback.length); } while (idx === lastFallbackIdx);
+    lastFallbackIdx = idx;
+    return { ...fallback[idx], source: null };
+  }
+
+  async function fetchQuote() {
+    for (const api of APIS) {
+      try {
+        const res = await fetch(api.url, { signal: AbortSignal.timeout(5000) });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const q = api.parse(data);
+        if (q.text) return { ...q, source: api.label };
+      } catch {
+        // try next
+      }
+    }
+    return null;
+  }
+
+  function applyQuote(q) {
+    document.getElementById('quoteText').textContent = q.text;
+    document.getElementById('quoteTrack').textContent = q.track ? `"${q.track}"` : '';
+    document.getElementById('quoteAlbum').textContent = q.album || '';
+    document.getElementById('sourceBadge').textContent = q.source ? `via ${q.source}` : 'offline fallback';
+  }
+
+  async function showQuote(animate = false) {
+    const btn  = document.getElementById('newQuoteBtn');
+    const wrap = document.getElementById('quoteWrap');
+
+    btn.disabled = true;
+    btn.classList.add('loading');
+    if (animate) wrap.classList.add('fade-out');
+
+    const q = (await fetchQuote()) ?? pickFallback();
+
+    setTimeout(() => {
+      applyQuote(q);
+      wrap.classList.remove('fade-out');
+      btn.disabled = false;
+      btn.classList.remove('loading');
+    }, animate ? 400 : 0);
+  }
+
+  document.getElementById('newQuoteBtn').addEventListener('click', () => showQuote(true));
+  showQuote(false);
+
+  // Floating sparkle particles
+  const GLYPHS = ['✦', '✧', '★', '✩', '✿', '♡', '◈'];
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+    el.style.left     = Math.random() * 100 + 'vw';
+    el.style.fontSize = (0.6 + Math.random() * 1.2) + 'rem';
+    el.style.animationDuration  = (8 + Math.random() * 14) + 's';
+    el.style.animationDelay     = -(Math.random() * 20) + 's';
+    el.style.opacity = '0';
+    container.appendChild(el);
+  }
+</script>
+
+</body>
+</html>
